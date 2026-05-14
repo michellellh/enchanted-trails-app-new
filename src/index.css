@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Nunito Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-primary: #156d27;
+  --color-primary-container: #5bae5f;
+  --color-on-primary-container: #003d0f;
+  --color-primary-fixed: #a0f79f;
+  --color-primary-fixed-dim: #85da85;
+  
+  --color-secondary: #0c6780;
+  --color-secondary-container: #9ae1ff;
+  --color-on-secondary-container: #09657f;
+  
+  --color-tertiary: #964261;
+  --color-tertiary-container: #e07ea0;
+  --color-on-tertiary-container: #611737;
+  --color-tertiary-fixed: #ffd9e2;
+  --color-tertiary-fixed-dim: #ffb0c9;
+  
+  --color-surface: #f8faf6;
+  --color-surface-container: #eceeeb;
+  --color-surface-container-low: #f2f4f0;
+  --color-surface-container-high: #e7e9e5;
+  --color-surface-container-highest: #e1e3df;
+  --color-on-surface: #191c1a;
+  --color-on-surface-variant: #40493e;
+  
+  --color-outline-variant: #bfcaba;
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-body antialiased;
+    background-image: radial-gradient(circle at 20% 30%, rgba(160, 247, 159, 0.15) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 70%, rgba(154, 225, 255, 0.1) 0%, transparent 40%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50 shadow-sm transition-all duration-300;
+  }
+  
+  .ambient-shadow-primary {
+    box-shadow: 0 10px 30px -10px rgba(21, 109, 39, 0.3);
+  }
+  
+  .ambient-shadow-tertiary {
+    box-shadow: 0 10px 30px -10px rgba(150, 66, 97, 0.3);
+  }
+
+  .bubbly-progress {
+    @apply h-full rounded-full transition-all duration-1000 relative overflow-hidden;
+    background: linear-gradient(90deg, #5bae5f 0%, #156d27 100%);
+  }
+  
+  .bubbly-progress::after {
+    content: '';
+    @apply absolute inset-0;
+    background: radial-gradient(circle at 20% 30%, rgba(255,255,255,0.4) 0%, transparent 20%);
+  }
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

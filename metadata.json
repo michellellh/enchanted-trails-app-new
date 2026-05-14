@@ -1,0 +1,6 @@
+{
+  "name": "Enchanted Trails",
+  "description": "A whimsical fitness-collection game where you nurture mystical creatures and explore enchanted worlds through your daily steps.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": []
+}
